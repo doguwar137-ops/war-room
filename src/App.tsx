@@ -24,6 +24,7 @@ import {
   FlaskConical,
   Gem,
   Microscope,
+  SlidersHorizontal,
 } from "lucide-react";
 import { Header } from "./components/Header";
 import { TodayDirective } from "./components/TodayDirective";
@@ -45,6 +46,7 @@ import { HeroSkillsGuide } from "./components/HeroSkillsGuide";
 import { CursedPotionGuide } from "./components/CursedPotionGuide";
 import { CrystalValleyGuide } from "./components/CrystalValleyGuide";
 import { ResearchPriorityGuide } from "./components/ResearchPriorityGuide";
+import { SquadAuditBuilder } from "./components/SquadAuditBuilder";
 import { GAME_TITLE } from "./data/allianceData";
 
 const DEFAULT_TAB = "today";
@@ -65,6 +67,7 @@ const TAB_HASH_BY_ID: Record<string, string> = {
   "hero-skills": "skills",
   "gear-roadmap": "gear",
   awakening: "awakening",
+  "squad-check": "squad-check",
   shops: "shops",
   ministers: "ministers",
   "era-revival": "era",
@@ -102,6 +105,10 @@ const HASH_ALIASES: Record<string, string> = {
   "era-revival": "era-revival",
   era: "era-revival",
   server: "server-jump",
+  "squad-check": "squad-check",
+  squad: "squad-check",
+  check: "squad-check",
+  audit: "squad-check",
 };
 
 function resolveTabFromHash(rawHash: string): string {
@@ -179,11 +186,12 @@ export default function App() {
       rowLabel: "3. Развитие",
       mobileTitle: "3. Развитие аккаунта",
       items: [
-        { id: "sanctuary", label: "Прокачка Святилища", shortLabel: "Святилище", icon: Castle, badge: "1–30 УР", tone: "neutral" },
+        { id: "sanctuary", label: "Прокачка Святилища", shortLabel: "Святилище", icon: Castle, badge: "КАЛЬК 1–30", tone: "neutral" },
         { id: "research", label: "Приоритет Исследований", shortLabel: "Наука", icon: Microscope, badge: "ГАЙД Т10", tone: "neutral" },
         { id: "hero-skills", label: "Навыки Героев", shortLabel: "Навыки", icon: Zap, badge: "15 ГЕРОЕВ", tone: "neutral" },
         { id: "gear-roadmap", label: "Снаряжение Героев", shortLabel: "Снаряжение", icon: Swords, badge: "ГАЙД 1–28", tone: "neutral" },
         { id: "awakening", label: "Пробуждение Героев", shortLabel: "Пробуждение", icon: Flame, badge: "10★ / 1–40", tone: "neutral" },
+        { id: "squad-check", label: "Разбор Отряда", shortLabel: "Разбор", icon: SlidersHorizontal, badge: "КОНСТРУКТОР", tone: "neutral" },
       ],
     },
     {
@@ -448,6 +456,13 @@ export default function App() {
         {currentTab === "cursed-potion" && <CursedPotionGuide />}
 
         {currentTab === "crystal-valley" && <CrystalValleyGuide />}
+
+        {currentTab === "squad-check" && (
+          <SquadAuditBuilder
+            onOpenGearRoadmap={() => handleSelectTab("gear-roadmap")}
+            onOpenHeroSkills={() => handleSelectTab("hero-skills")}
+          />
+        )}
 
         {currentTab === "quiz" && <QuizCheatSheet />}
       </main>

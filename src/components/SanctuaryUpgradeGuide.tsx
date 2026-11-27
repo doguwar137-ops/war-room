@@ -22,6 +22,8 @@ import {
   formatExactNumber,
   SanctuaryLevelRequirement,
 } from "../data/sanctuaryData";
+import { BUILDING_BY_ID } from "../data/buildingsCalculatorData";
+import { AllBuildingsCalculator, PlanItem } from "./AllBuildingsCalculator";
 
 export const SanctuaryUpgradeGuide: React.FC = () => {
   // Calculator state
@@ -33,11 +35,56 @@ export const SanctuaryUpgradeGuide: React.FC = () => {
   const [tierFilter, setTierFilter] = useState<"all" | "early" | "mid" | "late">("all");
   const [exactNumbers, setExactNumbers] = useState<boolean>(false);
 
+  // View switch: Sanctuary roadmap vs Full 41-building calculator
+  const [activeTab, setActiveTab] = useState<"sanctuary" | "calculator">("sanctuary");
+  const [externalPlanTrigger, setExternalPlanTrigger] = useState<{
+    items: PlanItem[];
+    nonce: number;
+  } | null>(null);
+
   // Copy feedback
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   // Shield milestone levels
   const shieldLevels = [7, 9, 11, 12, 13, 15, 17];
+
+  const openInAllBuildingsCalculator = (includeReqs: boolean) => {
+    const items: PlanItem[] = [{ buildingId: 1001, from: currentLevel, to: targetLevel }];
+    if (includeReqs) {
+      const sancDef = BUILDING_BY_ID[1001];
+      if (sancDef) {
+        const reqMap = new Map<number, number>();
+        const prevReqMap = new Map<number, number>();
+        for (const lvl of sancDef.levels) {
+          if (lvl[0] <= currentLevel) {
+            for (const [reqId, reqLvl] of lvl[7]) {
+              const prev = prevReqMap.get(reqId) || 0;
+              if (reqLvl > prev) prevReqMap.set(reqId, reqLvl);
+            }
+          }
+          if (lvl[0] > currentLevel && lvl[0] <= targetLevel) {
+            for (const [reqId, reqLvl] of lvl[7]) {
+              const prev = reqMap.get(reqId) || 0;
+              if (reqLvl > prev) reqMap.set(reqId, reqLvl);
+            }
+          }
+        }
+        for (const [reqId, reqLvl] of reqMap.entries()) {
+          const def = BUILDING_BY_ID[reqId];
+          if (!def) continue;
+          const prevKnown = prevReqMap.get(reqId) || Math.max(0, reqLvl - 1);
+          const smartFrom = prevKnown < reqLvl ? prevKnown : Math.max(0, reqLvl - 1);
+          items.push({
+            buildingId: reqId,
+            from: smartFrom,
+            to: Math.min(def.max, reqLvl),
+          });
+        }
+      }
+    }
+    setExternalPlanTrigger({ items, nonce: Date.now() });
+    setActiveTab("calculator");
+  };
 
   // Calculate range costs
   const rangeCalculation = useMemo(() => {
@@ -146,8 +193,48 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
         </div>
       </div>
 
-      {/* Strategic Insights Cards for Beginners */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* Segmented Mode Switcher: Sanctuary Map vs Full 41-Building Calculator */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-2 sm:px-3 shadow-2xs">
+        <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-slate-100 rounded-xl w-full sm:w-auto">
+          <button
+            type="button"
+            onClick={() => setActiveTab("sanctuary")}
+            className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5 ${
+              activeTab === "sanctuary"
+                ? "bg-white text-slate-900 shadow-xs"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            <Castle className="w-4 h-4 text-amber-600 shrink-0" />
+            <span>Карта Святилища (1–30)</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("calculator")}
+            className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5 ${
+              activeTab === "calculator"
+                ? "bg-white text-slate-900 shadow-xs"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            <Calculator className="w-4 h-4 text-sky-600 shrink-0" />
+            <span>Калькулятор всех зданий (41)</span>
+          </button>
+        </div>
+
+        <span className="text-xs text-slate-500 px-2 hidden md:inline">
+          {activeTab === "sanctuary"
+            ? "Вехи Святилища, звёзды, щиты и список обязательных построек"
+            : "Расчёт ресурсов, времени с бонусом скорости и требований по любому зданию"}
+        </span>
+      </div>
+
+      {activeTab === "calculator" ? (
+        <AllBuildingsCalculator externalPlanTrigger={externalPlanTrigger} />
+      ) : (
+        <>
+          {/* Strategic Insights Cards for Beginners */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Insight 1: 1st Laboratory */}
         <div className="rounded-2xl bg-white border border-indigo-200 p-4 shadow-2xs space-y-2">
           <div className="flex items-center gap-2">
@@ -380,6 +467,29 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
                 ) : (
                   <span className="text-xs text-slate-500 italic">Специальных построек не требуется</span>
                 )}
+              </div>
+              {SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.buildings.some((b) =>
+                b.includes("Казарма")
+              ) && (
+                <p className="text-[11px] text-slate-600">
+                  Достаточно улучшить <strong>1 казарму</strong> до нужного уровня — остальные качать не обязательно.
+                </p>
+              )}
+              <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => openInAllBuildingsCalculator(false)}
+                  className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  Посчитать время и мощь в калькуляторе
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openInAllBuildingsCalculator(true)}
+                  className="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 border border-slate-300 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  + Вместе с требуемыми зданиями
+                </button>
               </div>
             </div>
           </div>
@@ -744,6 +854,8 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
           </table>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 };
