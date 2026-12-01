@@ -206,12 +206,9 @@ const FULL_AWAKENING_MAIL = `🔥 ПРОБУЖДЕНИЕ ГЕРОЕВ: МАРЛ�
 • Тратьте фрагменты пробуждения В ЧЕТВЕРГ (день развития героев в Дуэли альянсов) — получите очки и доп. награды!
 • Заранее копите ЗНАЧКИ НАВЫКОВ: пробуждение открывает новые уровни обычных навыков, которые нужно качать отдельно.`;
 
-const SHORT_AWAKENING_CHAT = `🔥 ПРОБУЖДЕНИЕ ГЕРОЕВ: Окна по 7 дней — Марлена (дни 1-7), Синтия (15-21), Анни (29-35). Нужно 10★ + 50 инд. фрагментов пробуждения (F2P собирает у Торговца-отшельника после Эры). ГЛАВНОЕ: НЕ делите универсальные фрагменты на троих! Качайте ОДНОГО героя под свою основу (Воины→Марлена, Рейнджеры→Синтия, Колдуны→Анни) и тратьте фрагменты строго В ЧЕТВЕРГ в Дуэль альянсов (+ копите значки навыков под новые уровни)!`;
-
 export const HeroAwakeningGuide: React.FC = () => {
   const [selectedHero, setSelectedHero] = useState<AwakenedHeroId>("marlena");
   const [copiedMail, setCopiedMail] = useState(false);
-  const [copiedChat, setCopiedChat] = useState(false);
 
   const hero = AWAKENED_HEROES[selectedHero];
 
@@ -219,12 +216,6 @@ export const HeroAwakeningGuide: React.FC = () => {
     navigator.clipboard.writeText(FULL_AWAKENING_MAIL);
     setCopiedMail(true);
     setTimeout(() => setCopiedMail(false), 2500);
-  };
-
-  const handleCopyChat = () => {
-    navigator.clipboard.writeText(SHORT_AWAKENING_CHAT);
-    setCopiedChat(true);
-    setTimeout(() => setCopiedChat(false), 2500);
   };
 
   return (
@@ -255,11 +246,11 @@ export const HeroAwakeningGuide: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:flex sm:items-center gap-2 shrink-0 w-full lg:w-auto">
+            <div className="flex items-center shrink-0 w-full lg:w-auto">
               <button
                 type="button"
                 onClick={handleCopyMail}
-                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer"
+                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer w-full sm:w-auto"
               >
                 {copiedMail ? (
                   <>
@@ -269,25 +260,7 @@ export const HeroAwakeningGuide: React.FC = () => {
                 ) : (
                   <>
                     <Copy className="w-4 h-4" />
-                    <span>Скопировать в почту</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCopyChat}
-                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold border border-slate-300 transition-colors shadow-2xs cursor-pointer"
-              >
-                {copiedChat ? (
-                  <>
-                    <Check className="w-4 h-4 text-emerald-600" />
-                    <span className="text-emerald-700">В чат скопировано!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-slate-500" />
-                    <span>Коротко в чат</span>
+                    <span>Скопировать для уведомления альянса</span>
                   </>
                 )}
               </button>

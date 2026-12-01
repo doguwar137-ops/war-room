@@ -55,12 +55,12 @@ export const CheeseTrapGuide: React.FC = () => {
             {copied ? (
               <>
                 <Check className="w-4 h-4 text-white" />
-                <span>Гайд скопирован!</span>
+                <span>Памятка скопирована!</span>
               </>
             ) : (
               <>
                 <Copy className="w-4 h-4 text-white" />
-                <span>Скопировать памятку для чата</span>
+                <span>Скопировать памятку для уведомления альянса</span>
               </>
             )}
           </button>
@@ -140,7 +140,7 @@ export const CheeseTrapGuide: React.FC = () => {
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
             <span className="text-amber-700 font-mono font-bold block">ШАГ 2</span>
             <span className="text-slate-900 font-bold block">Остановка после подарков</span>
-            <p className="text-slate-600 text-[11px]">Забрали личные сундуки — сразу прекращаем участие.</p>
+            <p className="text-slate-600 text-[11px]">Забрали личные награды — сразу прекращаем участие.</p>
           </div>
         </div>
       </div>

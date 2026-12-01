@@ -39,22 +39,13 @@ const FULL_CURSED_POTION_MAIL = `🧪 ИВЕНТ «ПРОКЛЯТОЕ ЗЕЛЬЕ
 • ⚠️ ВАЖНО: Пока войска не вернулись домой, игра НЕ дает сделать ТП!
 • Если вас всё-таки сожгли в 0: выкидывает на зеленую землю, кости забирает соперник, но все уже собранные зелья остаются на месте!`;
 
-const SHORT_CURSED_POTION_CHAT = `🧪 ПРОКЛЯТОЕ ЗЕЛЬЕ: ТП бесплатный (КД 5 мин). Ур. 1–26 — скраю под щитом на аптечки; ур. 27–28 — в центре на кости зверя. Близко к Королевскому замку НЕ вставайте — топы выжгут! Отряды: 1-й ПОЛНЫЙ (выбивать/держать удар), 2-й и 3-й по 1 СИНЕМУ герою (минимум потерь!). Кости лежат в святке (видно по x1, x2 над ней) и приносят зелья. При атаке СРАЗУ отзывайте войска и ТП в сторону (пока войска в пути, ТП не пустит!). Если сожгут в 0 — выкинет на зелень и заберут кости, но зелья останутся!`;
-
 export const CursedPotionGuide: React.FC = () => {
   const [copiedMail, setCopiedMail] = useState(false);
-  const [copiedChat, setCopiedChat] = useState(false);
 
   const handleCopyMail = () => {
     navigator.clipboard.writeText(FULL_CURSED_POTION_MAIL);
     setCopiedMail(true);
     setTimeout(() => setCopiedMail(false), 2500);
-  };
-
-  const handleCopyChat = () => {
-    navigator.clipboard.writeText(SHORT_CURSED_POTION_CHAT);
-    setCopiedChat(true);
-    setTimeout(() => setCopiedChat(false), 2500);
   };
 
   return (
@@ -85,11 +76,11 @@ export const CursedPotionGuide: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:flex sm:items-center gap-2 shrink-0 w-full lg:w-auto">
+            <div className="flex items-center shrink-0 w-full lg:w-auto">
               <button
                 type="button"
                 onClick={handleCopyMail}
-                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer"
+                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer w-full sm:w-auto"
               >
                 {copiedMail ? (
                   <>
@@ -99,25 +90,7 @@ export const CursedPotionGuide: React.FC = () => {
                 ) : (
                   <>
                     <Copy className="w-4 h-4" />
-                    <span>Скопировать для почты</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCopyChat}
-                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold border border-slate-300 transition-colors shadow-2xs cursor-pointer"
-              >
-                {copiedChat ? (
-                  <>
-                    <Check className="w-4 h-4 text-emerald-600" />
-                    <span className="text-emerald-700">В чат скопировано!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-slate-500" />
-                    <span>Коротко в чат</span>
+                    <span>Скопировать для уведомления альянса</span>
                   </>
                 )}
               </button>

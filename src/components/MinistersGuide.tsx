@@ -21,7 +21,6 @@ import {
 
 export const MinistersGuide: React.FC = () => {
   const [copiedFull, setCopiedFull] = useState(false);
-  const [copiedChat, setCopiedChat] = useState(false);
 
   const fullTextForCopy = `🏛️ ГАЙД ПО МИНИСТРАМ В LAST ASYLUM
 
@@ -32,7 +31,7 @@ export const MinistersGuide: React.FC = () => {
 • Кулдаун (КД) 30 минут: После того как вы побывали министром, повторно подать заявку на эту же должность можно только через 30 минут.
 • Зачем нужен крестик: Если вы случайно нажали не на ту должность, передумали или поняли, что не готовы — зайдите в меню, найдите свою заявку и нажмите крестик, чтобы её отменить. Это спасет вас от случайной активации 30-минутного КД.
 
-🏃‍♂️ Инструкция: Как правильно взять министра
+🏃‍♂️ Памятка: Как правильно взять министра
 
 Шаг 1: Полная готовность (ДО подачи заявки)
 Вставать в автоматическую очередь неподготовленным нельзя — вы потратите свои 5 минут впустую и заблокируете других игроков.
@@ -58,18 +57,10 @@ export const MinistersGuide: React.FC = () => {
 • Среда (День Науки): Подаем заявки на Министра Развития (+50% к скорости).
 • Пятница (День Войск): Идеально брать Министра Обучения перед массовой тренировкой и повышением войск в казармах.`;
 
-  const shortChatText = `🏛️ МИНИСТРЫ: Берите бафф Министра (Аватарка -> #Сервер -> Зал Министров)! 1) ДО заявки приготовьте ресы и свободного строителя/лабу/казарму. 2) Должность дается на 5 мин (КД 30 мин, отмена — крестик ✕). 3) КАЖДЫЙ ДЕНЬ по несколько раз — Министр Двора (ускорение сбора зерна, древесины, травы), ВТ — Министр Строительства (+50%), СР — Министр Развития (+50%), ПТ — Министр Обучения (войска)!`;
-
   const handleCopyFull = () => {
     navigator.clipboard.writeText(fullTextForCopy);
     setCopiedFull(true);
     setTimeout(() => setCopiedFull(false), 2500);
-  };
-
-  const handleCopyChat = () => {
-    navigator.clipboard.writeText(shortChatText);
-    setCopiedChat(true);
-    setTimeout(() => setCopiedChat(false), 2500);
   };
 
   return (
@@ -95,7 +86,7 @@ export const MinistersGuide: React.FC = () => {
           </div>
 
           {/* Copy Buttons */}
-          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto flex-shrink-0">
+          <div className="flex items-center w-full lg:w-auto flex-shrink-0">
             <button
               onClick={handleCopyFull}
               className={`flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border shadow-2xs w-full sm:w-auto ${
@@ -112,28 +103,7 @@ export const MinistersGuide: React.FC = () => {
               ) : (
                 <>
                   <Copy className="w-4 h-4" />
-                  <span>Скопировать весь гайд</span>
-                </>
-              )}
-            </button>
-
-            <button
-              onClick={handleCopyChat}
-              className={`flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border shadow-2xs w-full sm:w-auto ${
-                copiedChat
-                  ? "bg-emerald-50 text-emerald-800 border-emerald-300"
-                  : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300"
-              }`}
-            >
-              {copiedChat ? (
-                <>
-                  <Check className="w-4 h-4 text-emerald-600" />
-                  <span>Скопировано для чата!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4 text-slate-500" />
-                  <span>Кратко в чат альянса</span>
+                  <span>Скопировать для уведомления альянса</span>
                 </>
               )}
             </button>
@@ -230,7 +200,7 @@ export const MinistersGuide: React.FC = () => {
           </div>
           <div>
             <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-              🏃‍♂️ Инструкция: Как правильно взять министра
+              🏃‍♂️ Памятка: Как правильно взять министра
             </h2>
             <p className="text-xs text-slate-500">
               Выполняйте шаги строго по порядку, чтобы не потерять бафф и не задержать очередь сервера

@@ -56,8 +56,6 @@ const FULL_RESEARCH_MAIL = `🔬 ПРИОРИТЕТЫ ИССЛЕДОВАНИЙ �
 
 💡 СОВЕТ АЛЬЯНСА: перед запуском долгой технологии обязательно возьмите должность Министра Развития (+50% к скорости)!`;
 
-const SHORT_RESEARCH_CHAT = `🔬 ПРИОРИТЕТ ИССЛЕДОВАНИЙ: 1) Развитие (Мастер строительства и Ускорение исследований №1 при каждом апе Лабы; Вместимость/Скорость тренировки = лимит казарм; «Полное развитие» = снижение потерь PvP / Fatality Rate) → 2) Экономика (доп. слоты Цветник (Трава) → Скорость сбора с плиток; внутреннее производство не в приоритете) → 3) Дуэль альянсов (с 10 ур. Лабы, Свитки обучения + 15+ ур. для средних сундуков; цель — Уровень супер-награды 1 [ящики 4–6] и 2 [ящики 7–9]) → 4) Солдат и Отряд 1 (универсальный рост армии: в «Солдат» Атака/Защита/HP, «Загрузка солдата» только как проходная; Отряд 1 в макс; Отряды 2–4 под сбор) → 5) Элитные войска Т10 (копим заранее сотни млн ресов и Свитки обучения) → 6) Караван (поздняя игра: в перерывах или после Солдат, Отряда 1 и Т10).`;
-
 type StageFilter = "all" | "base" | "combat" | "late";
 
 interface ResearchPriorityGuideProps {
@@ -113,19 +111,12 @@ export const ResearchPriorityGuide: React.FC<ResearchPriorityGuideProps> = ({
   onOpenMinisters,
 }) => {
   const [copiedMail, setCopiedMail] = useState(false);
-  const [copiedChat, setCopiedChat] = useState(false);
   const [stageFilter, setStageFilter] = useState<StageFilter>("all");
 
   const handleCopyMail = () => {
     navigator.clipboard.writeText(FULL_RESEARCH_MAIL);
     setCopiedMail(true);
     setTimeout(() => setCopiedMail(false), 2500);
-  };
-
-  const handleCopyChat = () => {
-    navigator.clipboard.writeText(SHORT_RESEARCH_CHAT);
-    setCopiedChat(true);
-    setTimeout(() => setCopiedChat(false), 2500);
   };
 
   const showBase = stageFilter === "all" || stageFilter === "base";
@@ -163,11 +154,11 @@ export const ResearchPriorityGuide: React.FC<ResearchPriorityGuideProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:flex sm:items-center gap-2 shrink-0 w-full lg:w-auto">
+            <div className="flex items-center shrink-0 w-full lg:w-auto">
               <button
                 type="button"
                 onClick={handleCopyMail}
-                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer"
+                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer w-full sm:w-auto"
               >
                 {copiedMail ? (
                   <>
@@ -177,25 +168,7 @@ export const ResearchPriorityGuide: React.FC<ResearchPriorityGuideProps> = ({
                 ) : (
                   <>
                     <Copy className="w-4 h-4" />
-                    <span>Скопировать для почты</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCopyChat}
-                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold border border-slate-300 transition-colors shadow-2xs cursor-pointer"
-              >
-                {copiedChat ? (
-                  <>
-                    <Check className="w-4 h-4 text-emerald-600" />
-                    <span className="text-emerald-700">В чат скопировано!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-slate-500" />
-                    <span>Коротко в чат</span>
+                    <span>Скопировать для уведомления альянса</span>
                   </>
                 )}
               </button>

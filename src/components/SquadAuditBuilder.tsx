@@ -1536,7 +1536,7 @@ export const SquadAuditBuilder: React.FC<SquadAuditBuilderProps> = ({
                 ) : (
                   <>
                     <Copy className="w-4 h-4" />
-                    <span>В чат альянса</span>
+                    <span>Для уведомления альянса</span>
                   </>
                 )}
               </button>

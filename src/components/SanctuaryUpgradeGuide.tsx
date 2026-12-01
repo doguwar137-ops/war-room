@@ -323,7 +323,7 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
               ) : (
                 <>
                   <Copy className="w-4 h-4 text-slate-600" />
-                  <span>Скопировать расчет в чат игры</span>
+                  <span>Скопировать расчёт для уведомления альянса</span>
                 </>
               )}
             </button>

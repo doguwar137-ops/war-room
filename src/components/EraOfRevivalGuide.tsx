@@ -64,7 +64,6 @@ const SPEC_UNLOCK_LEVELS: SpecUnlockLevel[] = [
 
 export const EraOfRevivalGuide: React.FC = () => {
   const [copiedMail, setCopiedMail] = useState(false);
-  const [copiedChat, setCopiedChat] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("all");
 
   const handleCopyFullGuide = () => {
@@ -104,13 +103,6 @@ export const EraOfRevivalGuide: React.FC = () => {
     setTimeout(() => setCopiedMail(false), 2500);
   };
 
-  const handleCopyShortChat = () => {
-    const text = `🔥 ЭРА ВОЗРОЖДЕНИЯ (Главное): 1) Качаем Статую Лорда (ветка «Умелец» для разгона ➔ 15-40 ур. открывают фрагменты эксклюзивного оружия!). 2) Закрываем Битву за выживание (18 очков) и 6/9 сундуки Дуэли (универсальные фрагменты пробуждения). 3) На 2-й неделе бесплатно возвышаем Клэр до UR (заберите возврат ресурсов с почты и прокачайте пассивный навык!). 4) В Магазине Эры берем Красные чертежи!`;
-    navigator.clipboard.writeText(text);
-    setCopiedChat(true);
-    setTimeout(() => setCopiedChat(false), 2500);
-  };
-
   const filterButtons = [
     { id: "all", label: "Все разделы (Полный гайд)" },
     { id: "statue", label: "Статуя Лорда и Специализация" },
@@ -145,36 +137,20 @@ export const EraOfRevivalGuide: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-shrink-0">
+          <div className="flex items-center flex-shrink-0">
             <button
               onClick={handleCopyFullGuide}
-              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer w-full sm:w-auto"
             >
               {copiedMail ? (
                 <>
                   <Check className="w-4 h-4 text-white" />
-                  <span>Скопировано для Альянса!</span>
+                  <span>Скопировано для уведомления!</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4 text-white" />
-                  <span>Скопировать весь гайд</span>
-                </>
-              )}
-            </button>
-            <button
-              onClick={handleCopyShortChat}
-              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold transition-all cursor-pointer"
-            >
-              {copiedChat ? (
-                <>
-                  <Check className="w-4 h-4 text-emerald-600" />
-                  <span className="text-emerald-700">Скопировано для чата!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4 text-slate-500" />
-                  <span>Краткая памятка в чат</span>
+                  <span>Скопировать для уведомления альянса</span>
                 </>
               )}
             </button>

@@ -56,8 +56,6 @@ const FULL_CRYSTAL_VALLEY_MAIL = `💎 ГАЙД ПО ДОЛИНЕ КРИСТАЛ
 • 3 отряда ≈ 350 000+ кристаллов | 4 отряда ≈ 450 000+ кристаллов (без доп. бонусов).
 ⚠️ ВАЖНО: до окончания события обязательно верните все отряды в замок!`;
 
-const SHORT_CRYSTAL_VALLEY_CHAT = `💎 ДОЛИНА КРИСТАЛЛОВ (30 мин): Основная армия НЕ теряется! В 2 мин подготовки встаём у плиток 3 ур. (F2P лучше 2 ур.) рядом с 2–3 крысами. Бесплатный ТП раз в 6 мин (без отката: «Прямые перемещения» из сумки 1-2-3-4-5 шт.). Отряды: 1-й бьёт крыс/игроков, остальные копают (в начале можно 2–3 на крыс ради быстрого 3-го навыка). Навыки: Право (или Лево) → Право → Лево (+5000 за захват раз в 60с) → Лево → Право (+50% сбор, или Лево +100% бой на пещеру). Мгновенные кристаллы: 10–12 и 20–22 мин! Трон на 23 мин. Итог: 350–450K+. ⚠️ До конца верните отряды в замок!`;
-
 type PlayStyle = "f2p" | "strong";
 
 interface SkillPair {
@@ -239,19 +237,12 @@ const ROUTE_STEPS = [
 
 export const CrystalValleyGuide: React.FC = () => {
   const [copiedMail, setCopiedMail] = useState(false);
-  const [copiedChat, setCopiedChat] = useState(false);
   const [playStyle, setPlayStyle] = useState<PlayStyle>("f2p");
 
   const handleCopyMail = () => {
     navigator.clipboard.writeText(FULL_CRYSTAL_VALLEY_MAIL);
     setCopiedMail(true);
     setTimeout(() => setCopiedMail(false), 2500);
-  };
-
-  const handleCopyChat = () => {
-    navigator.clipboard.writeText(SHORT_CRYSTAL_VALLEY_CHAT);
-    setCopiedChat(true);
-    setTimeout(() => setCopiedChat(false), 2500);
   };
 
   return (
@@ -285,11 +276,11 @@ export const CrystalValleyGuide: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:flex sm:items-center gap-2 shrink-0 w-full lg:w-auto">
+            <div className="flex items-center shrink-0 w-full lg:w-auto">
               <button
                 type="button"
                 onClick={handleCopyMail}
-                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer"
+                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer w-full sm:w-auto"
               >
                 {copiedMail ? (
                   <>
@@ -299,25 +290,7 @@ export const CrystalValleyGuide: React.FC = () => {
                 ) : (
                   <>
                     <Copy className="w-4 h-4" />
-                    <span>Скопировать для почты</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCopyChat}
-                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold border border-slate-300 transition-colors shadow-2xs cursor-pointer"
-              >
-                {copiedChat ? (
-                  <>
-                    <Check className="w-4 h-4 text-emerald-600" />
-                    <span className="text-emerald-700">В чат скопировано!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-slate-500" />
-                    <span>Коротко в чат</span>
+                    <span>Скопировать для уведомления альянса</span>
                   </>
                 )}
               </button>

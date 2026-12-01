@@ -50,9 +50,7 @@ export const WeeklySchedule: React.FC<WeeklyScheduleProps> = ({
 }) => {
   const [expandedDay, setExpandedDay] = useState<string | null>("wednesday");
   const [copiedDayMailId, setCopiedDayMailId] = useState<string | null>(null);
-  const [copiedDayChatId, setCopiedDayChatId] = useState<string | null>(null);
   const [copiedPlanMail, setCopiedPlanMail] = useState<boolean>(false);
-  const [copiedPlanChat, setCopiedPlanChat] = useState<boolean>(false);
 
   const toggleExpand = (id: string) => {
     setExpandedDay(expandedDay === id ? null : id);
@@ -75,13 +73,6 @@ ${day.tips.map((t) => `- ${t}`).join("\n")}`;
     setTimeout(() => setCopiedDayMailId(null), 2500);
   };
 
-  const handleCopyDayChat = (day: DuelDay) => {
-    const text = day.shortChatTemplate || `${day.name.replace(/ \([^)]+\)/, '')}: ${day.phaseName.replace(/ \([^)]+\)/, '')}.`;
-    navigator.clipboard.writeText(text);
-    setCopiedDayChatId(day.id);
-    setTimeout(() => setCopiedDayChatId(null), 2500);
-  };
-
   const handleCopyWeeklyPlan = () => {
     const planText = `ПЛАН СБРОСА РЕСУРСОВ НА НЕДЕЛЬКУ (ДУЭЛЬ АЛЬЯНСА):
 
@@ -97,13 +88,6 @@ ${day.tips.map((t) => `- ${t}`).join("\n")}`;
     navigator.clipboard.writeText(planText);
     setCopiedPlanMail(true);
     setTimeout(() => setCopiedPlanMail(false), 2500);
-  };
-
-  const handleCopyWeeklyPlanChat = () => {
-    const planText = `ДУЭЛЬ: ПН–СР Регистрация на Гонку за эликсиром (А 14:00 / Б 23:00 МСК; не можете сами — напишите R4, подскажет как) | ЧТ-Герои + подбор на Гонку | ПТ-Войска/Сокол + ГОНКА ЗА ЭЛИКСИРОМ (14:00 и 23:00 МСК, 30 мин) + Щит на ночь! | СБ-Рейд | ВС-Копилка!`;
-    navigator.clipboard.writeText(planText);
-    setCopiedPlanChat(true);
-    setTimeout(() => setCopiedPlanChat(false), 2500);
   };
 
   return (
@@ -135,23 +119,7 @@ ${day.tips.map((t) => `- ${t}`).join("\n")}`;
             ) : (
               <>
                 <Copy className="w-4 h-4 text-white" />
-                <span>Скопировать для почты Альянса</span>
-              </>
-            )}
-          </button>
-          <button
-            onClick={handleCopyWeeklyPlanChat}
-            className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer border border-slate-300"
-          >
-            {copiedPlanChat ? (
-              <>
-                <Check className="w-4 h-4 text-emerald-600 animate-in zoom-in-50 duration-200" />
-                <span className="text-emerald-700">Скопировано в чат!</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4 text-slate-500" />
-                <span>Скопировать для чата</span>
+                <span>Скопировать для уведомления альянса</span>
               </>
             )}
           </button>
@@ -380,23 +348,7 @@ ${day.tips.map((t) => `- ${t}`).join("\n")}`;
                         ) : (
                           <>
                             <Copy className="w-3.5 h-3.5 text-slate-500" />
-                            <span>Скопировать для почты Альянса</span>
-                          </>
-                        )}
-                      </button>
-                      <button
-                        onClick={() => handleCopyDayChat(day)}
-                        className="justify-center px-3.5 py-2 sm:py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold border border-slate-300 transition-colors shadow-2xs flex items-center gap-1.5 cursor-pointer"
-                      >
-                        {copiedDayChatId === day.id ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 text-emerald-600" />
-                            <span className="text-emerald-700">В чат скопировано!</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3.5 h-3.5 text-slate-500" />
-                            <span>Скопировать для чата</span>
+                            <span>Скопировать для уведомления альянса</span>
                           </>
                         )}
                       </button>

@@ -68,7 +68,7 @@ export const AllianceRules: React.FC = () => {
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-              Правила Альянса и Инструкция для Новичков
+              Правила Альянса и Памятка для Новичков
             </h1>
 
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -91,7 +91,7 @@ export const AllianceRules: React.FC = () => {
               ) : (
                 <>
                   <Copy className="w-4 h-4 text-white" />
-                  <span>Скопировать памятку для чата</span>
+                  <span>Скопировать памятку для уведомления альянса</span>
                 </>
               )}
             </button>
@@ -157,7 +157,7 @@ export const AllianceRules: React.FC = () => {
                     Официальный текст памятки игрока альянса
                   </h4>
                   <p className="text-[11px] text-slate-500">
-                    Готовый понятный текст для копирования в игровой чат или личные сообщения
+                    Готовый понятный текст для копирования в уведомление альянса или личные сообщения
                   </p>
                 </div>
               </div>
@@ -771,7 +771,7 @@ export const AllianceRules: React.FC = () => {
           {/* 4 Step Visual Guide */}
           <div>
             <h4 className="text-xs font-mono font-extrabold uppercase tracking-wider text-slate-500 mb-3">
-              Пошаговая инструкция настройки в игре:
+              Пошаговая памятка настройки в игре:
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">

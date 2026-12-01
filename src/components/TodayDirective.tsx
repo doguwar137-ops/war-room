@@ -52,7 +52,6 @@ export const TodayDirective: React.FC<TodayDirectiveProps> = ({
   onOpenResearch,
 }) => {
   const [copiedMail, setCopiedMail] = useState(false);
-  const [copiedChat, setCopiedChat] = useState(false);
   const currentDay: DuelDay = DUEL_DAYS[selectedDayIndex] || DUEL_DAYS[0];
 
   const handleCopyOrder = () => {
@@ -66,15 +65,6 @@ ${currentDay.phaseName}
     navigator.clipboard.writeText(text);
     setCopiedMail(true);
     setTimeout(() => setCopiedMail(false), 2500);
-  };
-
-  const handleCopyOrderChat = () => {
-    const text =
-      currentDay.shortChatTemplate ||
-      `${currentDay.name}: ${currentDay.focus}.`;
-    navigator.clipboard.writeText(text);
-    setCopiedChat(true);
-    setTimeout(() => setCopiedChat(false), 2500);
   };
 
   const isFalconClaimDay =
@@ -147,7 +137,7 @@ ${currentDay.phaseName}
           </div>
 
           {/* Action buttons */}
-          <div className="grid grid-cols-1 sm:flex sm:items-center gap-2 sm:gap-2.5 w-full lg:w-auto">
+          <div className="flex items-center w-full lg:w-auto">
             <button
               id="copy-order-btn"
               onClick={handleCopyOrder}
@@ -156,29 +146,12 @@ ${currentDay.phaseName}
               {copiedMail ? (
                 <>
                   <Check className="w-4 h-4 text-emerald-600" />
-                  <span className="text-emerald-700 font-bold">Скопировано для почты!</span>
+                  <span className="text-emerald-700 font-bold">Скопировано для уведомления!</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4 text-slate-500" />
-                  <span>Скопировать для почты Альянса</span>
-                </>
-              )}
-            </button>
-            <button
-              id="copy-order-chat-btn"
-              onClick={handleCopyOrderChat}
-              className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold border border-slate-300 transition-colors shadow-2xs cursor-pointer w-full sm:w-auto"
-            >
-              {copiedChat ? (
-                <>
-                  <Check className="w-4 h-4 text-emerald-600" />
-                  <span className="text-emerald-700 font-bold">В чат скопировано!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4 text-slate-500" />
-                  <span>Скопировать для чата</span>
+                  <span>Скопировать для уведомления альянса</span>
                 </>
               )}
             </button>
@@ -699,7 +672,7 @@ ${currentDay.phaseName}
               onClick={onOpenMinisters}
               className="w-full sm:w-auto justify-center px-4 py-2.5 sm:py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 flex-shrink-0 cursor-pointer"
             >
-              <span>Инструкция (4 шага)</span>
+              <span>Памятка (4 шага)</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

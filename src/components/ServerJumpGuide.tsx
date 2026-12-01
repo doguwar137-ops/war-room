@@ -135,12 +135,12 @@ ${generatedTag}
             {copiedFullMemo ? (
               <>
                 <Check className="w-4 h-4 text-white" />
-                <span>Инструкция скопирована!</span>
+                <span>Памятка скопирована!</span>
               </>
             ) : (
               <>
                 <Copy className="w-4 h-4 text-white" />
-                <span>Скопировать инструкцию</span>
+                <span>Скопировать памятку для уведомления альянса</span>
               </>
             )}
           </button>

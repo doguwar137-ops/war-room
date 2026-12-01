@@ -194,12 +194,9 @@ const FULL_DEMON_KINGS_MAIL = `👑 КОРОЛИ ДЕМОНОВ: ПОЛНЫЙ Г
 🔥 4. ЧЕК-ЛИСТ ПЕРЕД УДАРОМ:
 VIP + Боевое безумие (разведка) + атакующие флаги Лорда + скин с уроном по монстрам («Город фантазий» / «Крепость Вороны») + максимальный тир войск!`;
 
-const SHORT_DEMON_KINGS_CHAT = `👑 КОРОЛИ ДЕМОНОВ: Танки НЕ нужны (босс не бьёт)! +50% урона по контрфракции: Воина бьют Рейнджеры (Синтия+Красная Леди+Белл+Харпер+Эш), Рейнджера — Колдуны (Анни+Джокер+Николь+Белл/Билли+Стеллар), Колдуна — Воины (Марлена+Зоя+Харпер+Белл+Клэр). Перед ударом: VIP + Боевое безумие + флаги Лорда + скин на монстров + правый/верхний эпиграф под ДД + фиол PvE-перчатки и переставьте красный меч на главного ДД!`;
-
 export const DemonKingsGuide: React.FC = () => {
   const [selectedBoss, setSelectedBoss] = useState<BossId>("warrior");
   const [copiedMail, setCopiedMail] = useState(false);
-  const [copiedChat, setCopiedChat] = useState(false);
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
 
   const boss = DEMON_KINGS[selectedBoss];
@@ -213,12 +210,6 @@ export const DemonKingsGuide: React.FC = () => {
     navigator.clipboard.writeText(FULL_DEMON_KINGS_MAIL);
     setCopiedMail(true);
     setTimeout(() => setCopiedMail(false), 2500);
-  };
-
-  const handleCopyChat = () => {
-    navigator.clipboard.writeText(SHORT_DEMON_KINGS_CHAT);
-    setCopiedChat(true);
-    setTimeout(() => setCopiedChat(false), 2500);
   };
 
   return (
@@ -249,11 +240,11 @@ export const DemonKingsGuide: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:flex sm:items-center gap-2 shrink-0 w-full lg:w-auto">
+            <div className="flex items-center shrink-0 w-full lg:w-auto">
               <button
                 type="button"
                 onClick={handleCopyMail}
-                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer"
+                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer w-full sm:w-auto"
               >
                 {copiedMail ? (
                   <>
@@ -263,25 +254,7 @@ export const DemonKingsGuide: React.FC = () => {
                 ) : (
                   <>
                     <Copy className="w-4 h-4" />
-                    <span>Скопировать в почту</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCopyChat}
-                className="flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold border border-slate-300 transition-colors shadow-2xs cursor-pointer"
-              >
-                {copiedChat ? (
-                  <>
-                    <Check className="w-4 h-4 text-emerald-600" />
-                    <span className="text-emerald-700">В чат скопировано!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-slate-500" />
-                    <span>Коротко в чат</span>
+                    <span>Скопировать для уведомления альянса</span>
                   </>
                 )}
               </button>

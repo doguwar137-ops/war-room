@@ -223,7 +223,6 @@ function saveCompletedSteps(steps: number[]): void {
 
 export const GearRoadmapGuide: React.FC = () => {
   const [copiedFull, setCopiedFull] = useState(false);
-  const [copiedChat, setCopiedChat] = useState(false);
   const [heroFilter, setHeroFilter] = useState<string>("all");
   const [completedSteps, setCompletedSteps] = useState<number[]>(loadCompletedSteps);
 
@@ -294,18 +293,10 @@ export const GearRoadmapGuide: React.FC = () => {
 
 ★ УЛУЧШАЙТЕ СНАРЯЖЕНИЕ ПО ПОРЯДКУ — РАСКРОЙТЕ МАКСИМАЛЬНУЮ СИЛУ СВОИХ ГЕРОЕВ!`;
 
-  const shortChatText = `СНАРЯЖЕНИЕ ГЕРОЕВ (Приоритет): 1) Марлена/Зоя меч 40 -> 2) Даскал/Артур ботинки 40 -> 3) Марлена/Зоя перчатки 40 -> 4) Даскал/Артур броня 20 -> 5) Марлена/Зоя меч 1★ -> 6) Харпер/Зоя меч 20 -> 7) Марлена/Зоя перчатки 1★! Полная карта из 28 шагов на сайте альянса!`;
-
   const handleCopyFull = () => {
     navigator.clipboard.writeText(fullTextForCopy);
     setCopiedFull(true);
     setTimeout(() => setCopiedFull(false), 2500);
-  };
-
-  const handleCopyChat = () => {
-    navigator.clipboard.writeText(shortChatText);
-    setCopiedChat(true);
-    setTimeout(() => setCopiedChat(false), 2500);
   };
 
   const matchesFilter = (step: GearStep) => {
@@ -479,28 +470,7 @@ export const GearRoadmapGuide: React.FC = () => {
             ) : (
               <>
                 <Copy className="w-4 h-4" />
-                <span>Скопировать весь список (🏆)</span>
-              </>
-            )}
-          </button>
-
-          <button
-            onClick={handleCopyChat}
-            className={`flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border shadow-2xs w-full sm:w-auto ${
-              copiedChat
-                ? "bg-emerald-50 text-emerald-800 border-emerald-300"
-                : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300"
-            }`}
-          >
-            {copiedChat ? (
-              <>
-                <Check className="w-4 h-4 text-emerald-600" />
-                <span>Скопировано для чата!</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4 text-slate-500" />
-                <span>Кратко в чат альянса</span>
+                <span>Скопировать для уведомления альянса</span>
               </>
             )}
           </button>
@@ -601,7 +571,7 @@ export const GearRoadmapGuide: React.FC = () => {
               Текстовая памятка для игроков альянса
             </h3>
             <p className="text-xs text-slate-500">
-              Готовый список по этапам для быстрой сверки или отправки в чат/дискорд/телеграм
+              Готовый список по этапам для быстрой сверки или уведомления альянса
             </p>
           </div>
           <button

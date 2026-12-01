@@ -83,7 +83,7 @@ export function QuizCheatSheet() {
               Шпаргалка по викторине
             </h2>
             <p className="text-sm text-slate-600">
-              База правильных ответов на вопросы игровой викторины (нажмите на иконку копирования, чтобы поделиться в чате)
+              База правильных ответов на вопросы игровой викторины (нажмите на иконку копирования, чтобы поделиться в уведомлении альянса)
             </p>
           </div>
         </div>
@@ -115,7 +115,7 @@ export function QuizCheatSheet() {
               <button
                 onClick={() => handleCopy(item.q, item.a, index)}
                 className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-purple-600 hover:bg-purple-50 transition-colors"
-                title="Скопировать для почты альянса"
+                title="Скопировать для уведомления альянса"
               >
                 {copiedIndex === index ? (
                   <Check className="w-4 h-4 text-emerald-600" />

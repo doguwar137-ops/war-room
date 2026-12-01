@@ -765,12 +765,12 @@ export const HeroSkillsGuide: React.FC = () => {
             {copiedSummary ? (
               <>
                 <Check className="w-4 h-4" />
-                <span>Шпаргалка скопирована!</span>
+                <span>Памятка скопирована!</span>
               </>
             ) : (
               <>
                 <Copy className="w-4 h-4" />
-                <span>Скопировать шпаргалку в чат</span>
+                <span>Скопировать памятку для уведомления альянса</span>
               </>
             )}
           </button>

@@ -97,12 +97,12 @@ export const GiftCodesGuide: React.FC = () => {
               {copiedMemo ? (
                 <>
                   <Check className="w-4 h-4" />
-                  <span>Скопировано для чата!</span>
+                  <span>Памятка скопирована!</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4" />
-                  <span>Скопировать инструкцию для чата</span>
+                  <span>Скопировать памятку для уведомления альянса</span>
                 </>
               )}
             </button>
