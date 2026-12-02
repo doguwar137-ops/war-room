@@ -152,7 +152,7 @@ export const ShopsGuide: React.FC = () => {
             </div>
 
             <div className="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-600 leading-relaxed">
-              <strong className="text-slate-900">Примечание:</strong> ПОКУПАЙТЕ ТОЛЬКО ЭТО. Чертёж необходим для повышения звёздности снаряжения — не тратьте очки на другие предметы.
+              <strong className="text-slate-900">Примечание:</strong> ПОКУПАЙТЕ ТОЛЬКО ЭТО. Чертёж необходим для повышения звёздности снаряжения - не тратьте очки на другие предметы.
             </div>
           </div>
         </div>

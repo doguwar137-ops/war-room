@@ -79,7 +79,7 @@ const HERO_CATALOG: HeroDefinition[] = [
     ],
     skillPriority: [1, 2, 0, 3],
     delayAutoAttack: false,
-    specialTip: "Вихрь Зои даёт +20% к энерго-урону — идеальная связка с Марленой.",
+    specialTip: "Вихрь Зои даёт +20% к энерго-урону - идеальная связка с Марленой.",
   },
   {
     id: "claire",
@@ -551,9 +551,9 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
   const topFaction = sortedFactions[0];
   let factionSummary = "";
   if (topFaction[1] === 5) {
-    factionSummary = `${factionLabels[topFaction[0]]} 5/5 — полный фракционный бонус`;
+    factionSummary = `${factionLabels[topFaction[0]]} 5/5 - полный фракционный бонус`;
     strengths.push(
-      `Собран чистый моно-отряд (${factionLabels[topFaction[0]]} 5/5) — активирован максимальный бонус фракции.`
+      `Собран чистый моно-отряд (${factionLabels[topFaction[0]]} 5/5) - активирован максимальный бонус фракции.`
     );
   } else if (topFaction[1] === 4) {
     factionSummary = `${factionLabels[topFaction[0]]} 4/5 + 1 чужой фракции`;
@@ -588,7 +588,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
       priority: "high",
       category: "Состав и звёзды",
       title: "Выбраны повторяющиеся герои",
-      details: "В одном отряде не может быть двух одинаковых героев — выберите 5 разных персонажей.",
+      details: "В одном отряде не может быть двух одинаковых героев - выберите 5 разных персонажей.",
     });
   }
 
@@ -607,7 +607,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
       priority: "medium",
       category: "Состав и звёзды",
       title: "Меньше 2 танков на первой линии",
-      details: "Классическая надёжная схема — 2 танка спереди, 2 ДД и 1 саппорт сзади, чтобы задняя линия успевала дать ульты.",
+      details: "Классическая надёжная схема - 2 танка спереди, 2 ДД и 1 саппорт сзади, чтобы задняя линия успевала дать ульты.",
     });
   }
 
@@ -618,7 +618,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
       issues.push({
         priority: avgSkill >= 20 ? "medium" : "low",
         category: "Состав и звёзды",
-        title: `${hero.name} — временный второй ДД (план замены на Зою)`,
+        title: `${hero.name} - временный второй ДД (план замены на Зою)`,
         details: `Навыки ${hero.name} сейчас в среднем ~${avgSkill} ур. Не тратьте в неё медали навыков дальше в ущерб Марлене, Харперу и танкам. Как только Зоя выйдет на 3–4★, просто переставьте оранжевый шмот с ${hero.name} на Зою (+20% к энерго-урону от вихря).`,
       });
       rawActions.push({
@@ -666,7 +666,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
     roadmapChecks.push({
       stepNum: 1,
       label: "Шаг 1",
-      target: `${primaryDd.hero.name} — Меч`,
+      target: `${primaryDd.hero.name} - Меч`,
       action: "Поднять меч до Lv.40",
       reason: "Шаг 1 дорожной карты: максимальный базовый урон главного ДД.",
       done: meetsGear(primaryDd.slot.gear.sword, 40),
@@ -676,7 +676,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
     roadmapChecks.push({
       stepNum: 2,
       label: "Шаг 2",
-      target: `Танки (${tanksForGear.map((t) => t.hero.name).join(" / ")}) — Ботинки`,
+      target: `Танки (${tanksForGear.map((t) => t.hero.name).join(" / ")}) - Ботинки`,
       action: "Поднять ботинки до Lv.40",
       reason: "Шаг 2 дорожной карты: защита и живучесть первой линии.",
       done: tanksForGear.every((t) => meetsGear(t.slot.gear.boots, 40)),
@@ -686,7 +686,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
     roadmapChecks.push({
       stepNum: 3,
       label: "Шаг 3",
-      target: `${primaryDd.hero.name} — Перчатки`,
+      target: `${primaryDd.hero.name} - Перчатки`,
       action: "Поднять перчатки до Lv.40",
       reason: "Шаг 3 дорожной карты: второй главный слот атаки для ДД.",
       done: meetsGear(primaryDd.slot.gear.gloves, 40),
@@ -696,7 +696,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
     roadmapChecks.push({
       stepNum: 4,
       label: "Шаг 4",
-      target: `Танки (${tanksForGear.map((t) => t.hero.name).join(" / ")}) — Броня`,
+      target: `Танки (${tanksForGear.map((t) => t.hero.name).join(" / ")}) - Броня`,
       action: "Поднять броню до Lv.20",
       reason: "Шаг 4 дорожной карты: базовый запас ОЗ для танков.",
       done: tanksForGear.every((t) => meetsGear(t.slot.gear.armor, 20)),
@@ -706,7 +706,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
     roadmapChecks.push({
       stepNum: 5,
       label: "Шаг 5",
-      target: `${primaryDd.hero.name} — Меч`,
+      target: `${primaryDd.hero.name} - Меч`,
       action: "Поднять меч до 1★",
       reason: "Шаг 5 дорожной карты: первый звёздный скачок урона.",
       done: meetsGear(primaryDd.slot.gear.sword, 40, 1),
@@ -714,7 +714,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
     roadmapChecks.push({
       stepNum: 7,
       label: "Шаг 7",
-      target: `${primaryDd.hero.name} — Перчатки`,
+      target: `${primaryDd.hero.name} - Перчатки`,
       action: "Поднять перчатки до 1★",
       reason: "Шаг 7 дорожной карты: усиление крита/атаки главного ДД.",
       done: meetsGear(primaryDd.slot.gear.gloves, 40, 1),
@@ -724,7 +724,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
     roadmapChecks.push({
       stepNum: 10,
       label: "Шаг 10",
-      target: `Танки (${tanksForGear.map((t) => t.hero.name).join(" / ")}) — Броня`,
+      target: `Танки (${tanksForGear.map((t) => t.hero.name).join(" / ")}) - Броня`,
       action: "Поднять броню до Lv.40",
       reason: "Шаг 10 дорожной карты: крепкая первая линия к середине игры.",
       done: tanksForGear.every((t) => meetsGear(t.slot.gear.armor, 40)),
@@ -734,7 +734,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
     roadmapChecks.push({
       stepNum: 11,
       label: "Шаг 11",
-      target: `${primaryDd.hero.name} — Меч`,
+      target: `${primaryDd.hero.name} - Меч`,
       action: `Довести меч с ${primaryDd.slot.gear.sword.stars}★ до 4★`,
       reason: "Шаг 11 дорожной карты: главный скачок урона всего отряда.",
       done: meetsGear(primaryDd.slot.gear.sword, 40, 4),
@@ -744,7 +744,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
     roadmapChecks.push({
       stepNum: 12,
       label: "Шаг 12",
-      target: `Задняя линия (${backline.map((b) => b.hero.name).join(" / ")}) — Ботинки`,
+      target: `Задняя линия (${backline.map((b) => b.hero.name).join(" / ")}) - Ботинки`,
       action: "Поднять ботинки всем героям задней линии до Lv.40",
       reason: "Шаг 12 дорожной карты: стабильная выживаемость ДД и саппорта.",
       done: backline.every((b) => meetsGear(b.slot.gear.boots, 40)),
@@ -753,7 +753,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
     roadmapChecks.push({
       stepNum: 13,
       label: "Шаг 13",
-      target: `Задняя линия (${(lowArmorBackline.length ? lowArmorBackline : backline).map((b) => b.hero.name).join(" / ")}) — Броня`,
+      target: `Задняя линия (${(lowArmorBackline.length ? lowArmorBackline : backline).map((b) => b.hero.name).join(" / ")}) - Броня`,
       action: "Поднять броню с Lv.20 до Lv.40 (начать с главного ДД)",
       reason: "Шаг 13 дорожной карты: чтобы ДД и саппорт не падали от чужих АОЕ-ульт до своего залпа.",
       done: lowArmorBackline.length === 0,
@@ -763,7 +763,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
     roadmapChecks.push({
       stepNum: 14,
       label: "Шаг 14",
-      target: `Танки (${tanksForGear.map((t) => t.hero.name).join(" / ")}) — Ботинки`,
+      target: `Танки (${tanksForGear.map((t) => t.hero.name).join(" / ")}) - Ботинки`,
       action: "Качать ботинки танков в звёзды (цель 5★)",
       reason: "Шаг 14 дорожной карты: максимальная стойкость передней линии.",
       done: tanksForGear.every((t) => meetsGear(t.slot.gear.boots, 40, 5)),
@@ -773,7 +773,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
     roadmapChecks.push({
       stepNum: 15,
       label: "Шаг 15",
-      target: `${primaryDd.hero.name} — Перчатки`,
+      target: `${primaryDd.hero.name} - Перчатки`,
       action: `Довести перчатки с ${primaryDd.slot.gear.gloves.stars}★ до 4★`,
       reason: "Шаг 15 дорожной карты: закрепляем взрывной урон главного ДД.",
       done: meetsGear(primaryDd.slot.gear.gloves, 40, 4),
@@ -783,7 +783,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
     roadmapChecks.push({
       stepNum: 16,
       label: "Шаг 16",
-      target: `Танки — Перчатки и Меч`,
+      target: `Танки - Перчатки и Меч`,
       action: "Поднять перчатки (шаг 16) и меч (шаг 17) танков до Lv.40",
       reason: "Только после 4★ оружия/перчаток у ДД и 5★ ботинок у танков.",
       done: tanksForGear.every(
@@ -852,7 +852,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
         priority: "low",
         category: "Снаряжение",
         title: `У саппорта ${hero.name} меч выше Lv.20 (Lv.${slot.gear.sword.level})`,
-        details: `${hero.name} — саппорт, а не ДД. Не качайте ему меч дальше — руду и чертежи выгоднее вложить в меч/перчатки главного ДД и броню задней линии.`,
+        details: `${hero.name} - саппорт, а не ДД. Не качайте ему меч дальше - руду и чертежи выгоднее вложить в меч/перчатки главного ДД и броню задней линии.`,
       });
     }
   }
@@ -912,7 +912,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
         if (heroStatus === "good") heroStatus = "warning";
         penalty += 0.35;
         heroNotes.push(
-          `Главный приоритет «${hero.skillNames[p1]}» (Lv.${p1Lv}) отстаёт от «${hero.skillNames[p2]}» (Lv.${p2Lv}) — подтяните его первым.`
+          `Главный приоритет «${hero.skillNames[p1]}» (Lv.${p1Lv}) отстаёт от «${hero.skillNames[p2]}» (Lv.${p2Lv}) - подтяните его первым.`
         );
         issues.push({
           priority: "high",
@@ -926,7 +926,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
         if (heroStatus === "good") heroStatus = "warning";
         penalty += 0.25;
         heroNotes.push(
-          `Важный навык «${hero.skillNames[p2]}» (Lv.${p2Lv}) отстаёт — качайте его раньше «${hero.skillNames[p3]}» (Lv.${p3Lv}).`
+          `Важный навык «${hero.skillNames[p2]}» (Lv.${p2Lv}) отстаёт - качайте его раньше «${hero.skillNames[p3]}» (Lv.${p3Lv}).`
         );
       }
 
@@ -947,7 +947,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
                   : hero.id === "arthur"
                     ? 76
                     : 68,
-            target: `${hero.name} — «${hero.skillNames[nextSkillIdx]}»`,
+            target: `${hero.name} - «${hero.skillNames[nextSkillIdx]}»`,
             action: `Поднять с Lv.${nextSkillLv} → Lv.30`,
             reason: `Приоритетный навык для роли «${hero.roleLabel}» (слот ${nextSkillIdx + 1}).`,
           });
@@ -987,7 +987,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
         status: avgLv >= 20 ? "warning" : "good",
         notes: [
           hero.specialTip || "Временный второй ДД до появления Зои.",
-          `Навыки уже ~Lv.${avgLv} — этого достаточно, дальнейшие медали лучше направить в основных легендарных героев.`,
+          `Навыки уже ~Lv.${avgLv} - этого достаточно, дальнейшие медали лучше направить в основных легендарных героев.`,
         ],
         nextSkillHint: "Остановить прокачку навыков и копить на Зою",
       });
@@ -996,7 +996,7 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
 
   // Fallback strength if none
   if (strengths.length === 0) {
-    strengths.push("База отряда собрана — следуйте пошаговому плану ниже, чтобы быстро выровнять перекосы.");
+    strengths.push("База отряда собрана - следуйте пошаговому плану ниже, чтобы быстро выровнять перекосы.");
   }
 
   // Sort issues by priority
@@ -1020,9 +1020,9 @@ function runSquadAudit(slots: HeroSlotState[]): AuditReport {
   if (score >= 8.5) {
     verdict = `Отличная, грамотно собранная пачка! Пройдено ${completedRoadmapCount} из ${roadmapChecks.length} ключевых вех дорожной карты. Остались точечные усиления по плану ниже.`;
   } else if (score >= 6.5) {
-    verdict = `Крепкий рабочий отряд (${roadmapStage}), но есть несколько перекосов по навыкам или вещам. Если исправить 2–3 верхних пункта из плана — боевая мощь ощутимо вырастет без лишних трат.`;
+    verdict = `Крепкий рабочий отряд (${roadmapStage}), но есть несколько перекосов по навыкам или вещам. Если исправить 2–3 верхних пункта из плана - боевая мощь ощутимо вырастет без лишних трат.`;
   } else {
-    verdict = `В сборке есть заметные перекосы, из-за которых часть ресурсов работает не на максимум. Начните с пунктов с меткой «СРОЧНО» — это даст самый быстрый скачок силы.`;
+    verdict = `В сборке есть заметные перекосы, из-за которых часть ресурсов работает не на максимум. Начните с пунктов с меткой «СРОЧНО» - это даст самый быстрый скачок силы.`;
   }
 
   return {
@@ -1093,7 +1093,7 @@ export const SquadAuditBuilder: React.FC<SquadAuditBuilderProps> = ({
       ...report.strengths.map((s) => `• ${s}`),
       "",
       report.issues.length > 0 ? "⚠️ Что поправить:" : "",
-      ...report.issues.map((i) => `• [${i.category}] ${i.title} — ${i.details}`),
+      ...report.issues.map((i) => `• [${i.category}] ${i.title} - ${i.details}`),
       "",
       "🎯 План действий:",
       ...report.actionPlan.map((p) => `${p.step}. ${p.target}: ${p.action}`),
@@ -1136,7 +1136,7 @@ export const SquadAuditBuilder: React.FC<SquadAuditBuilderProps> = ({
             Быстрый разбор отряда, навыков и снаряжения
           </h1>
           <p className="text-sm text-slate-600 mt-1 max-w-3xl">
-            Укажите ваших 5 героев, их звёзды, уровни снаряжения и 4 навыков — разбор пересчитывается мгновенно прямо в браузере по дорожной карте 1–28 и гайду навыков альянса (данные сохраняются автоматически).
+            Укажите ваших 5 героев, их звёзды, уровни снаряжения и 4 навыков - разбор пересчитывается мгновенно прямо в браузере по дорожной карте 1–28 и гайду навыков альянса (данные сохраняются автоматически).
           </p>
         </div>
 
@@ -1615,7 +1615,7 @@ export const SquadAuditBuilder: React.FC<SquadAuditBuilderProps> = ({
                   Пошаговый план улучшений по приоритету
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Сверху — действия с максимальным приростом боевой мощи прямо сейчас
+                  Сверху - действия с максимальным приростом боевой мощи прямо сейчас
                 </p>
               </div>
               {onOpenGearRoadmap && (
@@ -1645,7 +1645,7 @@ export const SquadAuditBuilder: React.FC<SquadAuditBuilderProps> = ({
                         {step.target}
                       </span>
                       <span className="text-sm font-bold text-amber-800">
-                        — {step.action}
+                        - {step.action}
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-600 mt-0.5">

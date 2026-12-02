@@ -97,7 +97,7 @@ export const CheeseTrapGuide: React.FC = () => {
           </ol>
           <div className="text-[11px] text-emerald-800 font-bold bg-emerald-50 px-2 py-1 rounded border border-emerald-200 mt-1 flex items-center gap-1.5">
             <Check className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Разведка отправлена — статус Боевого безумия активирован на 15 минут, урон ваших отрядов увеличен!</span>
+            <span>Разведка отправлена - статус Боевого безумия активирован на 15 минут, урон ваших отрядов увеличен!</span>
           </div>
         </div>
       </div>
@@ -140,7 +140,7 @@ export const CheeseTrapGuide: React.FC = () => {
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
             <span className="text-amber-700 font-mono font-bold block">ШАГ 2</span>
             <span className="text-slate-900 font-bold block">Остановка после подарков</span>
-            <p className="text-slate-600 text-[11px]">Забрали личные награды — сразу прекращаем участие.</p>
+            <p className="text-slate-600 text-[11px]">Забрали личные награды - сразу прекращаем участие.</p>
           </div>
         </div>
       </div>

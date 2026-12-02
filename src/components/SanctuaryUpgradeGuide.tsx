@@ -281,11 +281,11 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
               <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.2 rounded bg-amber-50 text-amber-700 border border-amber-200">
                 СИНХРОНИЗАЦИЯ
               </span>
-              <h4 className="text-sm font-bold text-slate-900">Вторник — День Стройки</h4>
+              <h4 className="text-sm font-bold text-slate-900">Вторник - День Стройки</h4>
             </div>
           </div>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Завершайте долгие стройки Святилища и лаборатории во <strong>ВТОРНИК</strong> строго после старта фазы Дуэли — это приносит огромное количество очков в зачет альянса!
+            Завершайте долгие стройки Святилища и лаборатории во <strong>ВТОРНИК</strong> строго после старта фазы Дуэли - это приносит огромное количество очков в зачет альянса!
           </p>
         </div>
       </div>
@@ -472,7 +472,7 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
                 b.includes("Казарма")
               ) && (
                 <p className="text-[11px] text-slate-600">
-                  Достаточно улучшить <strong>1 казарму</strong> до нужного уровня — остальные качать не обязательно.
+                  Достаточно улучшить <strong>1 казарму</strong> до нужного уровня - остальные качать не обязательно.
                 </p>
               )}
               <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center gap-2">

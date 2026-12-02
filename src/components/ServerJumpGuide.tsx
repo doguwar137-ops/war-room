@@ -81,13 +81,13 @@ ${generatedTag}
 
 ⚙️ КАК ЭТО РАБОТАЕТ:
 1. Конструкция link=X&Y&Server:
-   • ${cleanX} — координата X
-   • ${cleanY} — координата Y
-   • ${cleanServer} — номер сервера
-   (Координаты 500:500 — Королевский замок, центр карты).
+   • ${cleanX} - координата X
+   • ${cleanY} - координата Y
+   • ${cleanServer} - номер сервера
+   (Координаты 500:500 - Королевский замок, центр карты).
 
 2. Текст ссылки:
-   «${cleanText}» — текст, на который нажимают игроки.
+   «${cleanText}» - текст, на который нажимают игроки.
 
 3. Где публиковать:
    СТРОГО в меню «Альянс» -> «Уведомление альянса»! 
@@ -236,7 +236,7 @@ ${generatedTag}
                 />
                 <span className="absolute right-3 top-2.5 text-xs text-slate-400 font-mono">X</span>
               </div>
-              <span className="text-[11px] text-slate-500 mt-1 block">500 — центр карты</span>
+              <span className="text-[11px] text-slate-500 mt-1 block">500 - центр карты</span>
             </div>
 
             <div>
@@ -253,7 +253,7 @@ ${generatedTag}
                 />
                 <span className="absolute right-3 top-2.5 text-xs text-slate-400 font-mono">Y</span>
               </div>
-              <span className="text-[11px] text-slate-500 mt-1 block">500 — Королевский замок</span>
+              <span className="text-[11px] text-slate-500 mt-1 block">500 - Королевский замок</span>
             </div>
           </div>
 
@@ -318,13 +318,13 @@ ${generatedTag}
               В конструкции <code className="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-amber-900 font-bold">500&amp;500&amp;300</code>:
             </p>
             <ul className="text-xs text-slate-600 space-y-1.5 pl-2 border-l-2 border-amber-300">
-              <li>• Первое <strong>500</strong> — координата <strong>X</strong>.</li>
-              <li>• Второе <strong>500</strong> — координата <strong>Y</strong>.</li>
-              <li>• <strong>300</strong> — номер целевого сервера.</li>
+              <li>• Первое <strong>500</strong> - координата <strong>X</strong>.</li>
+              <li>• Второе <strong>500</strong> - координата <strong>Y</strong>.</li>
+              <li>• <strong>300</strong> - номер целевого сервера.</li>
             </ul>
           </div>
           <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
-            🏰 <strong>500:500 — Королевский замок</strong> в центре карты. Это идеальная стартовая точка для осмотра любого сервера!
+            🏰 <strong>500:500 - Королевский замок</strong> в центре карты. Это идеальная стартовая точка для осмотра любого сервера!
           </div>
         </div>
 
@@ -340,7 +340,7 @@ ${generatedTag}
               </h3>
             </div>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              В базовом шаблоне <code className="font-mono bg-slate-100 px-1 py-0.5 rounded text-slate-800">&lt;link=...&gt;S300&lt;/link&gt;</code> текст <strong>S300</strong> — это надпись кнопки.
+              В базовом шаблоне <code className="font-mono bg-slate-100 px-1 py-0.5 rounded text-slate-800">&lt;link=...&gt;S300&lt;/link&gt;</code> текст <strong>S300</strong> - это надпись кнопки.
             </p>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Обязательно замените его на понятный призыв к действию с эмодзи:
