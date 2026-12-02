@@ -1000,7 +1000,7 @@ export const AllianceRules: React.FC = () => {
               </div>
               <div className="p-2 rounded-xl bg-white border border-slate-300 text-slate-800 shadow-2xs">
                 <div className="font-extrabold text-slate-700">СБ (День 6)</div>
-                <div className="text-[10px] mt-0.5 text-slate-600">Рейд / Выполняем до 🔴</div>
+                <div className="text-[10px] mt-0.5 text-slate-600">День рейда</div>
               </div>
               <div className="p-2 rounded-xl bg-white border border-amber-300 text-amber-900 shadow-2xs">
                 <div className="font-extrabold text-amber-700">ВС (День 7)</div>

@@ -7,7 +7,7 @@ export interface DuelDay {
   badge: string;
   iconName: string;
   focus: string;
-  falconRule: {
+  falconRule?: {
     action: "HOLD" | "CLAIM" | "CLAIM_PREVIOUS" | "CLAIM_ALL" | "HOLD_FOR_NEXT";
     title: string;
     description: string;

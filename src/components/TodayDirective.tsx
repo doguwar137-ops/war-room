@@ -68,9 +68,9 @@ ${currentDay.phaseName}
   };
 
   const isFalconClaimDay =
-    currentDay.falconRule.action === "CLAIM" ||
-    currentDay.falconRule.action === "CLAIM_PREVIOUS" ||
-    currentDay.falconRule.action === "CLAIM_ALL";
+    currentDay.falconRule?.action === "CLAIM" ||
+    currentDay.falconRule?.action === "CLAIM_PREVIOUS" ||
+    currentDay.falconRule?.action === "CLAIM_ALL";
 
   const shortDayLabels = ["ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ", "ВС"];
 
@@ -159,6 +159,7 @@ ${currentDay.phaseName}
         </div>
 
         {/* Falcon Rules Hero Alert */}
+        {currentDay.falconRule && (
         <div className="mt-4 sm:mt-5">
           <div
             className={`rounded-xl p-3.5 sm:p-5 border transition-all ${
@@ -262,6 +263,7 @@ ${currentDay.phaseName}
             </div>
           </div>
         </div>
+        )}
 
         {/* Elixir Race Banner (Mon–Wed: Registration, Thu: Matchmaking/Reminder, Fri: Battle Day) */}
         {(currentDay.id === "monday" ||

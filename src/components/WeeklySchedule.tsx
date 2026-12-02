@@ -133,10 +133,11 @@ ${day.tips.map((t) => `- ${t}`).join("\n")}`;
       <div className="space-y-3">
         {DUEL_DAYS.map((day: DuelDay, idx: number) => {
           const isExpanded = expandedDay === day.id;
+          const hasFalconRule = Boolean(day.falconRule);
           const isClaimDay =
-            day.falconRule.action === "CLAIM" ||
-            day.falconRule.action === "CLAIM_PREVIOUS" ||
-            day.falconRule.action === "CLAIM_ALL";
+            day.falconRule?.action === "CLAIM" ||
+            day.falconRule?.action === "CLAIM_PREVIOUS" ||
+            day.falconRule?.action === "CLAIM_ALL";
 
           return (
             <div
@@ -186,6 +187,7 @@ ${day.tips.map((t) => `- ${t}`).join("\n")}`;
                           🧪 СЕГОДНЯ ГОНКА: 14:00 и 23:00 МСК (30 мин)
                         </span>
                       )}
+                      {hasFalconRule && (
                       <span
                         className={`sm:hidden inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded font-bold font-mono ${
                           isClaimDay
@@ -195,6 +197,7 @@ ${day.tips.map((t) => `- ${t}`).join("\n")}`;
                       >
                         {isClaimDay ? "🦅 СДАЧА" : "🔒 КОПИМ"}
                       </span>
+                      )}
                     </div>
                     <p className="text-xs text-slate-600 mt-0.5 truncate max-w-xl">
                       {day.focus}
@@ -205,6 +208,7 @@ ${day.tips.map((t) => `- ${t}`).join("\n")}`;
                 {/* Right Badges & Toggle */}
                 <div className="flex items-center gap-3 flex-shrink-0">
                   {/* Falcon status badge */}
+                  {hasFalconRule && (
                   <span
                     className={`hidden sm:inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg font-bold font-mono ${
                       isClaimDay
@@ -222,6 +226,7 @@ ${day.tips.map((t) => `- ${t}`).join("\n")}`;
                       </>
                     )}
                   </span>
+                  )}
 
                   <button
                     className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors"
@@ -240,6 +245,7 @@ ${day.tips.map((t) => `- ${t}`).join("\n")}`;
               {isExpanded && (
                 <div className="border-t border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
                   {/* Falcon rule banner */}
+                  {day.falconRule && (
                   <div
                     className={`p-3.5 rounded-xl border text-xs sm:text-sm ${
                       isClaimDay
@@ -269,6 +275,7 @@ ${day.tips.map((t) => `- ${t}`).join("\n")}`;
                       </p>
                     )}
                   </div>
+                  )}
 
                   {/* Allowed actions */}
                   <div className="p-3.5 rounded-xl bg-white border border-emerald-200 shadow-2xs text-xs">
